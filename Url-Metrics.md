@@ -61,7 +61,7 @@ $data = App::make('DomainAuthority')
 **Important**: Keep in mind that any sum of these columns above the size of (signed) integer in 32-bit systems will result in unexpected behavior.
 
 ## Response Wrapping
-The result of Mozscape URL Metrics service is JSON object, which is being decoded by this library in `stdClass` and is being passed to a new instance of `UrlMetrics` class. This is done in order to allow easy and unified access to the results, since all the results for the given columns above have a string key in the response, built of letters and symbols, between 3 and 5. To skip the part where you need to remember them all - an instantiated `UrlMetrics` is returned where calling a property with the same name as constants above will return the response value by the mapped key. This is done through the use of `__get` PHP magic method.
+The result of Mozscape URL Metrics service is JSON object, which is being decoded by this library in `stdClass` and is being passed to a new instance of `UrlMetrics` class. This is done in order to allow easy and unified access to the results, since all the results for the given columns above have a string key in the response, built of letters and symbols, for example `$response->pda` will be filled with *DomainAuthority*. To skip the part where you need to remember them all - an instantiated `UrlMetrics` is returned where calling a property with the same name as constants above will return the response value by the mapped key. This is done through the use of `__get` PHP magic method.
 
 ```php
 // Example consumption related to the request above
