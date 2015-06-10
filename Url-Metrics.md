@@ -51,5 +51,8 @@ const TimeLastCrawled                           = 144115188075855872;
 You can refer them simply as any other class constant, for exmaple `UrlMetrics::DomainAuthority`. To request more than one column from Mozscape service you have to use `|` logical bitwise operation in the `urlMetrics` method call of `DomainAuthority` class. An example how to do so is written below:
 
 ```php
-$data = DomainAuthority::urlMetrics('http:://adobe.com/', UrlMetrics::DomainAuthority | UrlMetrics::PageAuthority);
+$data = App::make('DomainAuthority')
+    ->urlMetrics('www.seomoz.org', UrlMetrics::DomainAuthority | UrlMetrics::PageAuthority);
 ```
+
+**Important**: Keep in mind that any sum of these columns above the size of (signed) integer in 32-bit systems will result in unexpected behavior.
