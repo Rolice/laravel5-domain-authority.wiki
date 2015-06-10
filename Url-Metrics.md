@@ -52,7 +52,10 @@ You can refer them simply as any other class constant, for exmaple `UrlMetrics::
 
 ```php
 $data = App::make('DomainAuthority')
-    ->urlMetrics('www.seomoz.org', UrlMetrics::DomainAuthority | UrlMetrics::PageAuthority);
+    ->urlMetrics(
+        'www.seomoz.org',
+        UrlMetrics::DomainAuthority | UrlMetrics::PageAuthority
+    );
 ```
 
 **Important**: Keep in mind that any sum of these columns above the size of (signed) integer in 32-bit systems will result in unexpected behavior.
